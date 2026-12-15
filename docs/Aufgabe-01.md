@@ -12,19 +12,20 @@ $ ./mvnw -v
 Apache Maven 3.9.5
 ```
 
-Die Aufgabe verlangt Java 17. Ich verwende Java 21. Damit läuft der Build auch.
+Die Aufgabe verlangt Java 17. Wir verwenden Java 21. Damit läuft der Build auch.
 
 ## Module
 
-| Modul | artifactId | packaging | Parent | Spring Boot | Port | spring.application.name |
-|---|---|---|---|---|---|---|
-| Parent | `ch.clip:bugtracker` | pom | spring-boot-starter-parent | 3.1.5 | – | – |
-| eureka-server | `ch.clip:eureka-server` | jar | spring-boot-starter-parent | 3.3.3 | 8761 | – |
-| UserManagement3 | `ch.bbw:UserManagement3` | jar | spring-boot-starter-parent | 3.3.3 | 0 (zufällig) | user-management-service |
-| TicketManagement3 | `ch.bbw:TicketManagement3` | jar | spring-boot-starter-parent | 3.3.3 | 0 (zufällig) | ticket-management-service |
-| ApplicationCatalog3 | `ch.bbw:bugtracker` | jar | spring-boot-starter-parent | 3.3.3 | 0 (zufällig) | application-catalog-service |
+| Modul               | artifactId                   | packaging | Parent                     | Spring Boot | Port          | spring.application.name     |
+| ------------------- | ---------------------------- | --------- | -------------------------- | ----------- | ------------- | --------------------------- |
+| Parent              | `ch.clip:bugtracker`       | pom       | spring-boot-starter-parent | 3.1.5       | –            | –                          |
+| eureka-server       | `ch.clip:eureka-server`    | jar       | spring-boot-starter-parent | 3.3.3       | 8761          | –                          |
+| UserManagement3     | `ch.bbw:UserManagement3`   | jar       | spring-boot-starter-parent | 3.3.3       | 0 (zufällig) | user-management-service     |
+| TicketManagement3   | `ch.bbw:TicketManagement3` | jar       | spring-boot-starter-parent | 3.3.3       | 0 (zufällig) | ticket-management-service   |
+| ApplicationCatalog3 | `ch.bbw:bugtracker`        | jar       | spring-boot-starter-parent | 3.3.3       | 0 (zufällig) | application-catalog-service |
 
 Rollen:
+
 - **Parent:** Er soll die Module zusammenfassen. Er hat selbst keinen Code.
 - **eureka-server:** Das ist die Service-Registry. Die anderen Services melden sich hier an.
 - **UserManagement3, TicketManagement3, ApplicationCatalog3:** Das sind die Microservices. Sie bieten REST-Schnittstellen an.
@@ -39,12 +40,12 @@ Jedes Modul habe ich einzeln gebaut:
 
 Alle vier Builds waren erfolgreich. Jedes Modul hat einen Test. Alle Tests sind grün.
 
-| Modul | JAR in `target/` | Grösse |
-|---|---|---|
-| eureka-server | `eureka-server-0.0.1-SNAPSHOT.jar` | 56.7 MB |
-| UserManagement3 | `UserManagement3-0.0.1-SNAPSHOT.jar` | 78.2 MB |
-| TicketManagement3 | `TicketManagement3-0.0.1-SNAPSHOT.jar` | 79.7 MB |
-| ApplicationCatalog3 | `bugtracker-0.0.1-SNAPSHOT.jar` | 77.6 MB |
+| Modul               | JAR in `target/`                       | Grösse |
+| ------------------- | ---------------------------------------- | ------- |
+| eureka-server       | `eureka-server-0.0.1-SNAPSHOT.jar`     | 56.7 MB |
+| UserManagement3     | `UserManagement3-0.0.1-SNAPSHOT.jar`   | 78.2 MB |
+| TicketManagement3   | `TicketManagement3-0.0.1-SNAPSHOT.jar` | 79.7 MB |
+| ApplicationCatalog3 | `bugtracker-0.0.1-SNAPSHOT.jar`        | 77.6 MB |
 
 Die JARs sind so gross, weil es Fat-JARs sind. Sie enthalten alle Abhängigkeiten.
 Das JAR von ApplicationCatalog3 heisst `bugtracker`. Das ist verwirrend, denn so heisst auch der Parent.
@@ -72,14 +73,14 @@ Dateien: [tree-eureka-server.txt](tree-eureka-server.txt), [tree-UserManagement3
 
 **6 direkte Abhängigkeiten sind in allen drei Microservices gleich:**
 
-| Abhängigkeit | Scope |
-|---|---|
-| spring-boot-starter-actuator | compile |
-| spring-boot-starter-data-jpa | compile |
-| spring-boot-starter-data-rest | compile |
+| Abhängigkeit                              | Scope   |
+| ------------------------------------------ | ------- |
+| spring-boot-starter-actuator               | compile |
+| spring-boot-starter-data-jpa               | compile |
+| spring-boot-starter-data-rest              | compile |
 | spring-cloud-starter-netflix-eureka-client | compile |
-| h2 | runtime |
-| spring-boot-starter-test | test |
+| h2                                         | runtime |
+| spring-boot-starter-test                   | test    |
 
 Zählt man auch die indirekten Abhängigkeiten, sind es 153 gleiche Artefakte.
 Diese Abhängigkeiten sind Kandidaten für eine gemeinsame Konfiguration.
@@ -113,6 +114,7 @@ Die eigene `pom.xml` von UserManagement3 hat 85 Zeilen. Die effektive POM hat ü
 Der grosse Rest kommt vom Parent `spring-boot-starter-parent` (und dessen Parent `spring-boot-dependencies`).
 
 Geerbt werden zum Beispiel:
+
 - **Properties:** `java.version=17`, `maven.compiler.release=17`, `project.build.sourceEncoding=UTF-8` und Hunderte Versionsnummern.
 - **dependencyManagement:** Versionen für über 1500 Bibliotheken. Darum braucht man bei den meisten Abhängigkeiten keine `<version>`.
 - **pluginManagement:** Versionen und Einstellungen für viele Plugins, zum Beispiel compiler, surefire und jar.
@@ -131,6 +133,7 @@ Der Test in ApplicationCatalog3 nutzt Testcontainers. Die Konfiguration ist aber
 ![dependency:tree](img/a01-tree.png)
 
 Benötigt:
+
 - Terminal mit `java -version` und `./mvnw -v`
 - Terminal mit `BUILD SUCCESS` eines Moduls
 - Terminal mit `ls -l */target/*.jar`
