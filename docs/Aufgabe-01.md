@@ -8,13 +8,13 @@
 
 ## Tabelle
 
-| Modul | artifactId | packaging | parent | Spring-Boot-Version | Port | spring.application.name |
-|---|---|---|---|---|---|---|
-| Parent | bugtracker | pom | spring-boot-starter-parent | 3.1.5 | - | - |
-| eureka-server | eureka-server | jar | spring-boot-starter-parent | 3.3.3 | 8761 | - |
-| UserManagement3 | UserManagement3 | jar | spring-boot-starter-parent | 3.3.3 | 0 | user-management-service |
-| TicketManagement3 | TicketManagement3 | jar | spring-boot-starter-parent | 3.3.3 | 0 | ticket-management-service |
-| ApplicationCatalog3 | bugtracker | jar | spring-boot-starter-parent | 3.3.3 | 0 | application-catalog-service |
+| Modul               | artifactId        | packaging | parent                     | Spring-Boot-Version | Port | spring.application.name     |
+| ------------------- | ----------------- | --------- | -------------------------- | ------------------- | ---- | --------------------------- |
+| Parent              | bugtracker        | pom       | spring-boot-starter-parent | 3.1.5               | -    | -                           |
+| eureka-server       | eureka-server     | jar       | spring-boot-starter-parent | 3.3.3               | 8761 | -                           |
+| UserManagement3     | UserManagement3   | jar       | spring-boot-starter-parent | 3.3.3               | 0    | user-management-service     |
+| TicketManagement3   | TicketManagement3 | jar       | spring-boot-starter-parent | 3.3.3               | 0    | ticket-management-service   |
+| ApplicationCatalog3 | bugtracker        | jar       | spring-boot-starter-parent | 3.3.3               | 0    | application-catalog-service |
 
 ## JARs in target/
 
@@ -38,6 +38,14 @@
 ## Screenshots
 
 - java -version und ./mvnw -v
+
+![1797341979217](image/Aufgabe-01/1797341979217.png)
+
 - BUILD SUCCESS eines Moduls
-- ls -l */target/*.jar
-- Ausschnitt aus einer tree-Datei
+
+![1797341655865](image/Aufgabe-01/1797341655865.png)
+
+- sizes der verschiedenen jar files:
+- ![1797341965386](image/Aufgabe-01/1797341965386.png)
+- Auschnitt einer Tree Datei:
+- ![1797341461088](image/Aufgabe-01/1797341461088.png)
